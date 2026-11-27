@@ -1,17 +1,21 @@
-# montreal.toplap.org
+# TOPLAP Montreal
 
 Live-coding website for TOPLAP Montreal.
 
-## Installation requirements
+## Requirements
 
-- `NodeJs` installed
-- Installing dependencies with `npm install` in the project folder.
+- Node.js `20.19+` or `22.12+`
+- npm
 
-## Development on local server
+## Development
 
-- Run project in development `npm run serve`
-- Project can be served now on local server : http://localhost:8080
+Install dependencies with `npm install`, then start the Vite development server:
 
-## Build and deploy project
+```sh
+npm run dev
+```
 
-All pushes to master will be deployed to production.
+## Build and deploy
+
+Create a production build with `npm run build`. Vite writes the deployable site
+to `dist/`, which is the Firebase Hosting directory configured for this project.
