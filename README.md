@@ -71,13 +71,9 @@ gcloud iam service-accounts add-iam-policy-binding \
   --member="principalSet://iam.googleapis.com/projects/49097917902/locations/global/workloadIdentityPools/github-actions/attribute.repository/ngmiduc/montreal.toplap.org"
 ```
 
-In the GitHub repository, add these Actions **variables** under **Settings >
-Secrets and variables > Actions > Variables**:
-
-- `GCP_WORKLOAD_IDENTITY_PROVIDER`:
-  `projects/49097917902/locations/global/workloadIdentityPools/github-actions/providers/github`
-- `GCP_SERVICE_ACCOUNT`:
-  `github-hosting-deploy@toplapmontreal.iam.gserviceaccount.com`
+The workflow uses the provider resource path and service-account email directly;
+these are identifiers, not credentials, so no GitHub secret or variable is
+needed for authentication.
 
 The Firebase project must have Hosting enabled. The deploy workflow intentionally
 runs only on pushes to `master`; pull requests build the site but do not deploy.
