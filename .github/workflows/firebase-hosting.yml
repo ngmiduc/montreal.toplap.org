@@ -39,6 +39,7 @@ jobs:
         with:
           workload_identity_provider: projects/49097917902/locations/global/workloadIdentityPools/github-actions/providers/github
           service_account: github-hosting-deploy@toplapmontreal.iam.gserviceaccount.com
+          token_format: access_token
 
       - name: Deploy to Firebase Hosting
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'

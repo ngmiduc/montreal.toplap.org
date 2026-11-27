@@ -1,42 +1,61 @@
 # TOPLAP Montreal
 
-Live-coding website for TOPLAP Montreal.
+**Code as performance. Sound as experiment.**
 
-## Requirements
+The landing page for TOPLAP Montreal, a community exploring live coding, music,
+and creative technology.
 
-- Node.js `20.19+` or `22.12+`
-- npm
+[Visit the site](https://montreal.toplap.org) · [TOPLAP](https://toplap.org)
 
-## Development
+## The stack
 
-Install dependencies with `npm install`, then start the Vite development server:
+Built with Vue, Vite, Tailwind CSS, and p5.js. Firebase Hosting serves the
+production site.
+
+## Get started
+
+You'll need npm and Node.js `^20.19.0` or `>=22.12.0` (Node 22 is used in CI).
 
 ```sh
+npm install
 npm run dev
 ```
 
-## Build and deploy
+Open the local URL printed by Vite. Changes reload as you work.
 
-Create a production build with `npm run build`. Vite writes the deployable site
-to `dist/`, which is the Firebase Hosting directory configured for this project.
+### Commands
 
-## GitHub Actions deployment
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the production site into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-The workflow in `.github/workflows/firebase-hosting.yml` builds pull requests
-targeting `master` and deploys pushes to `master`. Production deployments use
-GitHub OIDC with Google Cloud Workload Identity Federation; no Firebase token or
-service-account key is stored in GitHub.
+To preview the production build:
 
-Hosting is already configured as a static Vite build in `firebase.json`, so
-there is no need to rerun `firebase init hosting`. The workflow builds `dist/`
-and deploys it directly; `firebase init hosting:github` is also intentionally
-not used because it provisions a long-lived service-account key.
+```sh
+npm run build
+npm run preview
+```
 
-### One-time Google Cloud setup
+## Deployment
+
+GitHub Actions builds pull requests targeting `master` and deploys pushes to
+`master` to Firebase Hosting. The workflow uses GitHub OIDC and Google Cloud
+Workload Identity Federation (WIF), so it doesn't need a Firebase token or
+service-account key in GitHub.
+
+Hosting is already configured to serve `dist/`; there is no need to run
+`firebase init hosting`. The workflow also avoids `firebase init hosting:github`,
+which provisions a long-lived service-account key.
+
+### First-time CI setup
 
 Run these commands as an administrator of the `toplapmontreal` Google Cloud
-project. They create a dedicated deployer service account and restrict identity
-federation to pushes to this repository's `master` branch:
+project with the Google Cloud CLI installed and authenticated. They create a
+dedicated deployer service account and restrict federation to pushes to this
+repository's `master` branch. If the resources already exist, use or update them
+instead of creating duplicates.
 
 ```sh
 gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com firebasehosting.googleapis.com \
@@ -75,5 +94,11 @@ The workflow uses the provider resource path and service-account email directly;
 these are identifiers, not credentials, so no GitHub secret or variable is
 needed for authentication.
 
-The Firebase project must have Hosting enabled. The deploy workflow intentionally
-runs only on pushes to `master`; pull requests build the site but do not deploy.
+Firebase Hosting must be enabled for the project. Pull requests build the site
+but do not deploy it.
+
+If authentication fails, check the **Authenticate to Google Cloud** step in
+the Actions log for the underlying error. Confirm the WIF provider, its
+repository and branch condition, and the service account's
+`roles/iam.workloadIdentityUser` binding match the setup above. Newly created
+providers and IAM grants can take a few minutes to propagate.
